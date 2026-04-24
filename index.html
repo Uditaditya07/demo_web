@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Restro & BAR — Greater Noida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8c88a;
+    --gold-dim: #7a5c30;
+    --rose: #d4607a;
+    --rose-dark: #9e3a52;
+    --deep: #0a0604;
+    --dark: #110d08;
+    --card: #1a120b;
+    --text: #f0e6d3;
+    --muted: #9c8870;
+    --divider: rgba(201,169,110,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease;
+    opacity: 0.5;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,6,4,0.95);
+    backdrop-filter: blur(20px);
+    padding: 16px 60px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-reserve {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-reserve:hover {
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  /* ---- HERO ---- */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,96,122,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(201,169,110,0.04) 0%, transparent 60%);
+    background-color: var(--deep);
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp var(--dur, 8s) var(--delay, 0s) infinite ease-in-out;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    80% { opacity: 0.3; }
+    100% { transform: translateY(-20vh) translateX(var(--drift, 30px)) scale(1.5); opacity: 0; }
+  }
+
+  /* Petals */
+  .petal {
+    position: absolute;
+    width: 8px; height: 12px;
+    border-radius: 50% 10% 50% 10%;
+    background: linear-gradient(135deg, rgba(212,96,122,0.5), rgba(212,96,122,0.1));
+    opacity: 0;
+    animation: petalFall var(--pdur, 12s) var(--pdelay, 0s) infinite linear;
+    transform-origin: center center;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
+    5% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(105vh) translateX(var(--pdrift, 80px)) rotate(720deg); opacity: 0; }
+  }
+
+  /* Decorative lines */
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    border: 1px solid rgba(201,169,110,0.05);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    border: 1px solid rgba(201,169,110,0.08);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite 1s;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.5; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 0 40px;
+    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s both;
+  }
+  .hero-badge::before, .hero-badge::after {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold-dim);
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s both;
+  }
+  h1 span { color: var(--gold); }
+
+  .hero-hindi {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s 0.65s both;
+  }
+
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s both;
+  }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .rating-text { font-size: 0.85rem; color: var(--muted); }
+  .rating-num { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); }
+
+  .hero-ctas {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 1s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--deep);
+    padding: 14px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-outline {
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--text);
+    padding: 14px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s both;
+  }
+  .hero-scroll span {
+    font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold-dim); text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+  @keyframes scrollAnim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ---- SECTION SHARED ---- */
+  section { padding: 100px 0; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-tag::before {
+    content: '';
+    display: block; width: 30px; height: 1px; background: var(--gold-dim);
+  }
+  h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .divider-gold {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 60px;
+  }
+  .divider-gold::before, .divider-gold::after {
+    content: ''; flex: 1; height: 1px; background: var(--divider);
+  }
+  .divider-gold-icon { color: var(--gold); font-size: 1rem; }
+
+  /* ---- ABOUT ---- */
+  #about {
+    background: linear-gradient(180deg, var(--deep) 0%, var(--dark) 100%);
+    position: relative;
+  }
+  #about::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 4/5; background: var(--card);
+    overflow: hidden;
+  }
+  .about-visual-inner {
+    width: 100%; height: 100%;
+    background: 
+      linear-gradient(135deg, rgba(201,169,110,0.05) 0%, transparent 50%, rgba(212,96,122,0.05) 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+  }
+  .big-rating {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 300;
+  }
+  .big-stars { color: var(--gold); font-size: 1.4rem; letter-spacing: 4px; }
+  .big-count { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.15em; }
+  .about-visual::after {
+    content: '';
+    position: absolute;
+    top: 16px; right: -16px; bottom: -16px; left: 16px;
+    border: 1px solid var(--divider);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .about-label {
+    position: absolute; bottom: 24px; left: 24px;
+    background: rgba(10,6,4,0.9);
+    border: 1px solid var(--divider);
+    padding: 12px 20px;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+  }
+
+  .about-text h2 { margin-bottom: 20px; }
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .features-row {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 36px;
+  }
+  .feature-pill {
+    border: 1px solid var(--divider);
+    padding: 8px 18px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    background: rgba(201,169,110,0.04);
+  }
+
+  /* ---- EXPERIENCE CARDS ---- */
+  #experience {
+    background: var(--dark);
+    position: relative;
+  }
+  .exp-header { text-align: center; margin-bottom: 64px; }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .exp-card {
+    background: var(--card);
+    padding: 50px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: none;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--rose-dark), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .exp-card:hover::before { transform: scaleX(1); }
+  .exp-card:hover { background: #1f1710; }
+  .exp-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--divider);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 28px;
+    color: var(--gold);
+    transition: border-color 0.3s;
+  }
+  .exp-card:hover .exp-icon { border-color: var(--gold); }
+  .exp-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+  .exp-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ---- MENU SECTION ---- */
+  #menu {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--deep) 100%);
+  }
+  .menu-header { text-align: center; margin-bottom: 64px; }
+  .menu-categories {
+    display: flex; justify-content: center; gap: 4px;
+    margin-bottom: 52px; flex-wrap: wrap;
+  }
+  .menu-tab {
+    padding: 10px 28px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--divider);
+    color: var(--muted);
+    cursor: none;
+    transition: all 0.3s;
+    font-family: 'Jost', sans-serif;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold);
+    color: var(--deep);
+    border-color: var(--gold);
+  }
+  .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; }
+  .menu-item {
+    background: var(--card);
+    padding: 28px 32px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .menu-item:hover { background: #1f1710; }
+  .menu-item-info { flex: 1; }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .menu-item-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .menu-item-tag {
+    font-size: 0.62rem; letter-spacing: 0.12em; background: rgba(212,96,122,0.15);
+    color: var(--rose); padding: 2px 8px; display: inline-block; margin-top: 8px;
+  }
+  .menu-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    white-space: nowrap;
+    font-weight: 300;
+  }
+  .menu-divider {
+    grid-column: 1/-1;
+    height: 1px;
+    background: var(--divider);
+  }
+
+  /* ---- REVIEWS ---- */
+  #reviews {
+    background: var(--deep);
+    overflow: hidden;
+  }
+  .reviews-header { text-align: center; margin-bottom: 64px; }
+  .reviews-track-wrap { overflow: hidden; position: relative; }
+  .reviews-track-wrap::before, .reviews-track-wrap::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px;
+    z-index: 2; pointer-events: none;
+  }
+  .reviews-track-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--deep), transparent);
+  }
+  .reviews-track-wrap::after {
+    right: 0;
+    background: linear-gradient(to left, var(--deep), transparent);
+  }
+  .reviews-track {
+    display: flex; gap: 20px;
+    animation: scrollTrack 30s linear infinite;
+    width: max-content;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+  @keyframes scrollTrack {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--divider);
+    padding: 32px 28px;
+    width: 360px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #c8b89a;
+    margin-bottom: 20px;
+  }
+  .review-author {
+    font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted);
+    border-top: 1px solid var(--divider);
+    padding-top: 16px;
+    display: flex; justify-content: space-between;
+  }
+  .review-author strong { color: var(--text); }
+
+  /* ---- INFO ---- */
+  #info {
+    background: linear-gradient(180deg, var(--deep) 0%, var(--dark) 100%);
+    border-top: 1px solid var(--divider);
+  }
+  .info-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: start;
+  }
+  .info-map-placeholder {
+    aspect-ratio: 16/11;
+    background: var(--card);
+    border: 1px solid var(--divider);
+    overflow: hidden;
+    position: relative;
+  }
+  .map-overlay {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(201,169,110,0.04), transparent);
+  }
+  .map-pin { font-size: 2.5rem; }
+  .map-addr {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+  .map-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--divider);
+    padding-bottom: 2px; transition: border-color 0.3s;
+  }
+  .map-link:hover { border-color: var(--gold); }
+
+  .info-details h2 { margin-bottom: 36px; font-size: 1.8rem; }
+  .info-row {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+  .info-icon { color: var(--gold); font-size: 1rem; min-width: 24px; margin-top: 2px; }
+  .info-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 6px; }
+  .info-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text); line-height: 1.6; }
+  .info-val a { color: var(--gold); text-decoration: none; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .badge {
+    padding: 6px 16px;
+    border: 1px solid var(--divider);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .badge.pride { border-color: rgba(212,96,122,0.3); color: var(--rose); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #060402;
+    border-top: 1px solid var(--divider);
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 40px;
+    list-style: none; margin-bottom: 48px;
+  }
+  .footer-links a {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-divider { width: 1px; height: 20px; background: var(--divider); }
+  .footer-bottom {
+    font-size: 0.72rem; color: #4a3828; letter-spacing: 0.1em;
+  }
+  .footer-phone {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    text-decoration: none;
+    margin-bottom: 40px;
+    display: block;
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 20px; }
+    section { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">W&B</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Visit</a></li>
+  </ul>
+  <a href="tel:09318488893" class="nav-reserve">Reserve Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Greater Noida · Since 2024</div>
+    <h1>Welcome<br><span>Restro</span> & Bar</h1>
+    <p class="hero-hindi">वेलकम रेस्ट्रो & बार</p>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-num">4.9</span>
+      <span class="rating-text">· 1,845 reviews</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="tel:09318488893" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-visual-inner">
+          <div class="big-rating">4.9</div>
+          <div class="big-stars">★★★★★</div>
+          <div class="big-count">1,845 HAPPY GUESTS</div>
+        </div>
+        <div class="about-label">Kaveri City Centre · Floor 2</div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <div class="section-tag">Our Story</div>
+        <h2>Where Every<br><span style="color:var(--gold)">Moment</span> Matters</h2>
+        <p>Nestled on the second floor of Kaveri City Centre, just steps from Metro Station Delta 1, Welcome Restro & Bar is Greater Noida's most beloved dining destination — a sanctuary of warmth, romance, and extraordinary flavour.</p>
+        <p>We believe every visit deserves to feel like a celebration. From the clinking of crafted mocktails to the aroma of our signature Hara Bhara Kabab, every detail is curated to make your evening unforgettable.</p>
+        <div class="features-row">
+          <div class="feature-pill">🍽 Dine-in</div>
+          <div class="feature-pill">🚗 Drive-through</div>
+          <div class="feature-pill">📦 Delivery</div>
+          <div class="feature-pill">🏳️‍🌈 LGBTQ+ Friendly</div>
+          <div class="feature-pill">💑 Couples' Paradise</div>
+          <div class="feature-pill">🎵 Live Music</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="exp-header reveal">
+      <div class="section-tag" style="justify-content:center">The Experience</div>
+      <h2>Crafted with <span style="color:var(--gold)">Passion</span></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-icon">✦</div>
+        <h3>Romantic Ambience</h3>
+        <p>Immerse yourself in a world of warm candlelight, rose-adorned decor, and an atmosphere so intimate, time seems to slow down. Perfect for date nights and special celebrations.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-icon">◈</div>
+        <h3>Exquisite Cuisine</h3>
+        <p>Our chefs craft every dish with the finesse of a five-star kitchen. From rich paneer preparations to sizzling kebabs — each bite is a memory in the making.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-3">
+        <div class="exp-icon">◇</div>
+        <h3>Craft Cocktails & Mocktails</h3>
+        <p>Our bar program is a symphony of flavours. Whether you prefer the artistry of a handcrafted cocktail or the freshness of a signature mocktail, every glass tells a story.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <div class="section-tag" style="justify-content:center">Culinary Selections</div>
+      <h2>Our <span style="color:var(--gold)">Signature</span> Menu</h2>
+      <div class="divider-gold"><span class="divider-gold-icon">✦</span></div>
+    </div>
+
+    <div class="menu-categories">
+      <button class="menu-tab active">Starters</button>
+      <button class="menu-tab">Mains</button>
+      <button class="menu-tab">Bar Specials</button>
+      <button class="menu-tab">Desserts</button>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item reveal reveal-delay-1">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Hara Bhara Kabab</div>
+          <div class="menu-item-desc">Crisp spinach & pea patties with mint chutney</div>
+          <span class="menu-item-tag">⭐ Most Loved</span>
+        </div>
+        <div class="menu-price">₹ 299</div>
+      </div>
+      <div class="menu-item reveal reveal-delay-2">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Paneer Pasandida</div>
+          <div class="menu-item-desc">Soft paneer stuffed with dry fruits in rich gravy</div>
+          <span class="menu-item-tag">🔥 Chef's Pick</span>
+        </div>
+        <div class="menu-price">₹ 389</div>
+      </div>
+      <div class="menu-divider"></div>
+      <div class="menu-item reveal reveal-delay-1">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Signature Mocktail</div>
+          <div class="menu-item-desc">House-special fruit blend with fresh herbs</div>
+          <span class="menu-item-tag">✨ Bestseller</span>
+        </div>
+        <div class="menu-price">₹ 249</div>
+      </div>
+      <div class="menu-item reveal reveal-delay-2">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Dal Makhani</div>
+          <div class="menu-item-desc">Slow-cooked black lentils in buttery tomato base</div>
+        </div>
+        <div class="menu-price">₹ 349</div>
+      </div>
+      <div class="menu-divider"></div>
+      <div class="menu-item reveal reveal-delay-1">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Butter Chicken</div>
+          <div class="menu-item-desc">Tender chicken in velvety tomato cream sauce</div>
+          <span class="menu-item-tag">💕 Couples' Favourite</span>
+        </div>
+        <div class="menu-price">₹ 449</div>
+      </div>
+      <div class="menu-item reveal reveal-delay-2">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Kitty Party Platter</div>
+          <div class="menu-item-desc">Assorted starters curated for groups & celebrations</div>
+          <span class="menu-item-tag">🎉 For Groups</span>
+        </div>
+        <div class="menu-price">₹ 699</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div class="section-tag" style="justify-content:center">Guest Voices</div>
+      <h2>What Our <span style="color:var(--gold)">Guests</span> Say</h2>
+    </div>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Cards duplicated for infinite scroll -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We had an amazing experience and the staffs were very good and well behaved. Food was compared with 5 star hotels — loved every moment!"</p>
+        <div class="review-author"><strong>Amit Vasudeva</strong><span>Local Guide</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The food was absolutely delicious, top-notch! The service was outstanding, and the ambience was excellent with great music playing in the background."</p>
+        <div class="review-author"><strong>Shibham Kumar</strong><span>Local Guide</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Nice food and excellent service. The mocktail was awesome. Manager was very friendly and managed everything so well."</p>
+        <div class="review-author"><strong>Smriti Shrivastava</strong><span>Verified Guest</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This place has awesome vibes, very kind staff and tasty food. Best family restaurant in Greater Noida — hands down!"</p>
+        <div class="review-author"><strong>Sunny K.</strong><span>Verified Guest</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great vibes, delicious food, amazing service, and mouth-watering drinks. The perfect place for a special evening."</p>
+        <div class="review-author"><strong>Priya M.</strong><span>Regular Visitor</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Celebrated my anniversary here and it was magical. The staff went above and beyond. Will definitely be back again and again."</p>
+        <div class="review-author"><strong>Rahul & Neha</strong><span>Anniversary Couple</span></div>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We had an amazing experience and the staffs were very good and well behaved. Food was compared with 5 star hotels — loved every moment!"</p>
+        <div class="review-author"><strong>Amit Vasudeva</strong><span>Local Guide</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The food was absolutely delicious, top-notch! The service was outstanding, and the ambience was excellent with great music playing in the background."</p>
+        <div class="review-author"><strong>Shibham Kumar</strong><span>Local Guide</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Nice food and excellent service. The mocktail was awesome. Manager was very friendly and managed everything so well."</p>
+        <div class="review-author"><strong>Smriti Shrivastava</strong><span>Verified Guest</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This place has awesome vibes, very kind staff and tasty food. Best family restaurant in Greater Noida — hands down!"</p>
+        <div class="review-author"><strong>Sunny K.</strong><span>Verified Guest</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great vibes, delicious food, amazing service, and mouth-watering drinks. The perfect place for a special evening."</p>
+        <div class="review-author"><strong>Priya M.</strong><span>Regular Visitor</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Celebrated my anniversary here and it was magical. The staff went above and beyond. Will definitely be back again and again."</p>
+        <div class="review-author"><strong>Rahul & Neha</strong><span>Anniversary Couple</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="container">
+    <div class="info-grid">
+      <div class="reveal">
+        <div class="info-map-placeholder">
+          <div class="map-overlay">
+            <div class="map-pin">📍</div>
+            <p class="map-addr">2nd Floor, Kaveri City Centre<br>Near Metro Station Delta-1<br>Greater Noida, UP 201310</p>
+            <a href="https://maps.app.goo.gl/WelcomeRestroBar" class="map-link" target="_blank">
+              Open in Google Maps →
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="section-tag">Plan Your Visit</div>
+        <h2>Find <span style="color:var(--gold)">Us</span></h2>
+        <div class="info-row">
+          <div class="info-icon">⊙</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-val">2nd Floor, Kaveri City Centre, Near Metro Station Delta-1, Greater Noida, UP 201310</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">◷</div>
+          <div>
+            <div class="info-label">Hours</div>
+            <div class="info-val">Opens 11:00 AM Daily<br><span style="color:var(--muted);font-size:0.85rem;">Peak hours: 7 PM – 10 PM</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">☎</div>
+          <div>
+            <div class="info-label">Reservations</div>
+            <div class="info-val"><a href="tel:09318488893">093184 88893</a></div>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge">Dine-in</span>
+          <span class="badge">Drive-through</span>
+          <span class="badge">No-contact Delivery</span>
+          <span class="badge pride">🏳️‍🌈 LGBTQ+ Friendly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Welcome Restro & BAR</div>
+  <div class="footer-tagline">Where every evening becomes a cherished memory</div>
+  <a href="tel:09318488893" class="footer-phone">✆ 093184 88893</a>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <div class="footer-divider"></div>
+    <li><a href="#menu">Menu</a></li>
+    <div class="footer-divider"></div>
+    <li><a href="#reviews">Reviews</a></li>
+    <div class="footer-divider"></div>
+    <li><a href="#info">Location</a></li>
+  </ul>
+  <div class="footer-bottom">© 2025 Welcome Restro & BAR · Kaveri City Centre, Greater Noida</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+// Particles
+const pc = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = i % 4 === 0 ? 'petal' : 'particle';
+  p.style.cssText = `
+    left: ${Math.random()*100}%;
+    --dur: ${6 + Math.random()*10}s;
+    --delay: ${-Math.random()*12}s;
+    --drift: ${(Math.random()-0.5)*120}px;
+    --pdur: ${10 + Math.random()*8}s;
+    --pdelay: ${-Math.random()*15}s;
+    --pdrift: ${(Math.random()-0.5)*200}px;
+  `;
+  pc.appendChild(p);
+}
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// Menu tabs (visual only)
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
